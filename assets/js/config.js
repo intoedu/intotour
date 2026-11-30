@@ -16,8 +16,10 @@ window.SITE_CONFIG = {
   // 푸터 사업자 정보
   operator: '',
   bizNo: '상호: 센텀스카이(주) | 사업자등록번호: 617-81-64534',
+  bizNoEn: 'Company: Centum Sky Co., Ltd. (센텀스카이(주)) | Business Reg. No. 617-81-64534',
   tourNo: '',   // 예: '관광사업(여행업) 등록번호: 제0000-000000호'
   address: '주소: 부산광역시 동래구 충렬대로 296, 201호(낙민동, 석천빌딩)',
+  addressEn: 'Address: 201, Seokcheon Bldg., 296 Chungnyeol-daero, Dongnae-gu, Busan, Republic of Korea',
 
   // SNS 링크 (주소를 넣으면 '문의하기' 영역에 버튼이 나타납니다)
   sns: {
