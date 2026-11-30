@@ -30,7 +30,7 @@ window.I18N_EN = {
   'greet.badge': 'CEO Message',
   'greet.title': 'We take responsibility for<br>your journey, all the way',
   'greet.body': '<p>Thank you sincerely for visiting INTO TOUR.</p><p>Travel is about leaving the everyday and stepping INTO an unfamiliar world. So that the journey can be filled with nothing but excitement, we prepare even more carefully behind the scenes.</p><p>Honest quotes, quick responses, and responsible support on the ground. We believe keeping these basics is the best way to create a great trip. We hope to be remembered not for a single trip, but as a partner for the long run.</p><p>Thank you.</p>',
-  'greet.sign': 'Co-CEO, INTO TOUR',
+  'greet.sign': 'C.E.O, INTO TOUR',
   'greet.name': 'Jaehyuk Choi',
   'greet.alias': '(Johan)',
 
@@ -132,7 +132,7 @@ window.I18N_EN = {
   'inq.desc': 'Ask us about tours, quotes or schedules and we will get back to you quickly.',
 
   'ft.name': 'INTO TOUR',
-  'ft.ceo': 'Co-CEOs: Jaehyuk (Johan) Choi, Eun Kyoung Lee',
+  'ft.ceo': 'Representative: Eun Kyoung Lee | C.E.O: Jaehyuk (Johan) Choi',
   'ft.privacy': 'Privacy Policy',
 
   'pv.title': 'Collection and Use of Personal Information',
