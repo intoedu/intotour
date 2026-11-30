@@ -12,7 +12,7 @@ window.I18N_EN = {
   'nav.contact': 'Contact',
   'nav.cta': 'Plan a Trip',
 
-  'hero.title': 'Journeys into the world,<br><span class="highlight">from start to finish</span><br>INTO is with you',
+  'hero.title': '<span class="nowrap">Journeys into the world,</span><br><span class="highlight">from start to finish</span><br>INTO is with you',
   'hero.sub': 'From consultation and itinerary planning to flights, hotels, on-site support and follow-up after you return. Whether a corporate group or a personal getaway, INTO TOUR takes care of the whole journey.',
   'hero.tag1': 'Group & Corporate',
   'hero.tag2': 'Custom Travel',
@@ -24,10 +24,10 @@ window.I18N_EN = {
   'about.quote': 'Travel means stepping <span class="accent">into an unfamiliar world</span>.<br>INTO turns that step into <span class="accent">peace of mind</span>.',
   'about.body': 'INTO TOUR plans each itinerary around your purpose and takes direct responsibility for everything from preparation to on-site operations and wrap-up after you return. Rather than simply selling packages, we aim to be a long-term travel partner you can trust and come back to.',
   'about.v1': 'Itineraries tailored to<br>your purpose and budget',
-  'about.v2': 'Attentive care and quick replies<br>from departure to return',
+  'about.v2': 'Attentive care and quick replies from departure to return',
   'about.v3': 'Transparent quotes and<br>promises we keep',
 
-  'greet.badge': 'CEO Message',
+  'greet.badge': 'C.E.O Message',
   'greet.title': 'We take responsibility for<br>your journey, all the way',
   'greet.body': '<p>Thank you sincerely for visiting INTO TOUR.</p><p>Travel is about leaving the everyday and stepping INTO an unfamiliar world. So that the journey can be filled with nothing but excitement, we prepare even more carefully behind the scenes.</p><p>Honest quotes, quick responses, and responsible support on the ground. We believe keeping these basics is the best way to create a great trip. We hope to be remembered not for a single trip, but as a partner for the long run.</p><p>Thank you.</p>',
   'greet.sign': 'C.E.O, INTO TOUR',
@@ -52,7 +52,7 @@ window.I18N_EN = {
   'svc.s4t': 'Flights, Hotels & Local Guide Service',
   'svc.s4d': 'Flight ticketing, hotel booking, vehicles and guide services — leave us only the parts you need.',
 
-  'why.title': 'INTO doesn\'t just sell trips —<br>we take responsibility for the journey',
+  'why.title': 'INTO doesn\'t just sell trips&nbsp;—<br>we take responsibility for the journey',
   'why.c1': 'What you get',
   'why.c1a': 'One-on-one itineraries fitted to purpose, group size and budget',
   'why.c1b': 'Transparent, itemized quotes',
@@ -92,7 +92,7 @@ window.I18N_EN = {
   'book.desc': 'Leave your request below and our staff will contact you with an itinerary and quote.',
   'book.p1': 'We will contact you within 1–2 business days.',
   'book.p2': 'A request does not confirm a booking; bookings are confirmed after consultation.',
-  'book.p3': 'For urgent trips, please call +82-10-7537-3545 or message us on WhatsApp (+63 916 685 5785) or KakaoTalk (ID: rokaf2002730).',
+  'book.p3': 'For urgent trips, please call +82-10-7537-3545 or message us on KakaoTalk (ID: rokaf2002730) or WhatsApp (+63 916 685 5785).',
 
   'f.name': 'Your name',
   'f.name2': 'Name',
@@ -134,13 +134,24 @@ window.I18N_EN = {
   'ft.name': 'INTO TOUR',
   'ft.ceo': 'Representative: Eun Kyoung Lee | C.E.O: Jaehyuk (Johan) Choi',
   'ft.privacy': 'Privacy Policy',
+  'c.phoneNum': '+82-10-7537-3545',
+  'a.home': 'INTO TOUR home',
+  'a.menu': 'Open menu',
+  'a.scroll': 'Scroll down',
+  'a.top': 'Back to top',
+  'a.close': 'Close',
+  'a.d1': 'Mount Fuji, Japan',
+  'a.d2': 'Beach in Southeast Asia',
+  'a.d3': 'Cappadocia, Türkiye',
+  'a.d4': 'Venice, Europe',
 
   'pv.title': 'Collection and Use of Personal Information',
-  'pv.body': '<p>INTO TOUR (the "Company") collects and uses personal information as follows to handle consultations and trip requests.</p><h4>1. Items collected</h4><ul><li>Required: name, phone number</li><li>Optional: email, organization, trip-related details</li></ul><h4>2. Purpose</h4><ul><li>Contacting you for consultation, itinerary and quote, and booking</li></ul><h4>3. Retention period</h4><ul><li>Destroyed without delay within one year after the consultation or booking is completed (retained longer only where required by law)</li></ul><h4>4. Right to refuse</h4><p>You may refuse consent; in that case online requests may be unavailable. Phone consultation is available without consent.</p><h4>5. Outsourcing</h4><ul><li>FormSubmit (formsubmit.co): delivers online requests to our staff by email</li></ul><h4>6. Contact</h4><p>imtv2414@gmail.com / +82-10-7537-3545</p>',
+  'pv.body': "<p>INTO TOUR (the \"Company\") collects and uses personal information as follows to handle consultations and trip requests.</p><h4>1. Items collected</h4><ul><li>Required: name, phone number, trip type and number of travelers (trip requests), message (inquiries)</li><li>Optional: email, organization, destination, preferred departure, duration, budget per person, requests</li></ul><h4>2. Purpose</h4><ul><li>Contacting you for consultation, itinerary and quote, and booking</li></ul><h4>3. Retention period</h4><ul><li>Kept for one year after the consultation or booking is completed, then destroyed without delay (retained longer only where required by law)</li></ul><h4>4. Right to refuse</h4><p>You may refuse consent; in that case online requests may be unavailable. Consultation by phone, KakaoTalk or WhatsApp is available without the online form.</p><h4>5. Outsourcing and overseas transfer</h4><ul><li>FormSubmit (formsubmit.co, overseas service): delivers online requests to our staff by email</li><li>Google (Gmail, overseas service): stores the delivered request emails</li><li>Items transferred: everything you enter in the form / When and how: sent over the internet when you submit the form</li><li>If you do not want your data transferred overseas, please contact us by phone, KakaoTalk or WhatsApp instead of the online form.</li></ul><h4>6. Your rights</h4><p>You may ask at any time to access, correct, delete or stop processing your personal information using the contact below; we will act without delay.</p><h4>7. Destruction</h4><p>Personal information past its retention period is destroyed without delay; electronic files and emails are permanently deleted so they cannot be recovered.</p><h4>8. Privacy officer and contact</h4><p>Privacy officer: Jaehyuk (Johan) Choi (C.E.O) / imtv2414@gmail.com / +82-10-7537-3545</p>",
 
   // 스크립트 메시지
   'msg.required': 'Please fill in all required fields (*).',
   'msg.agree': 'Please agree to the collection of personal information.',
+  'msg.invalid': 'Please check the format of the highlighted field (e.g. email, number of travelers, date).',
   'msg.sending': 'Sending…',
   'msg.ok': 'Thank you! Your message has been sent. We will contact you shortly.',
   'msg.failMailto': 'Automatic sending failed, so your email app has opened. Please press "Send" to complete your request.',
@@ -154,6 +165,7 @@ window.I18N_EN = {
 window.I18N_KO_MSG = {
   'msg.required': '필수 항목(*)을 모두 입력해 주세요.',
   'msg.agree': '개인정보 수집·이용에 동의해 주세요.',
+  'msg.invalid': '입력 형식을 확인해 주세요. (이메일·인원·날짜 등)',
   'msg.sending': '전송 중…',
   'msg.ok': '감사합니다! 정상적으로 접수되었습니다. 곧 연락드리겠습니다.',
   'msg.fail': '전송에 실패했습니다. 잠시 후 다시 시도하시거나 전화·이메일로 문의해 주세요.',

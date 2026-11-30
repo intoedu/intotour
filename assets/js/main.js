@@ -22,6 +22,8 @@
   // 한국어 원문은 HTML에서 한 번 읽어 보관해 두고, 영어는 I18N_EN에서 가져옵니다.
   $$('[data-i18n]').forEach(function (el) { el.dataset.ko = el.innerHTML; });
   $$('[data-i18n-ph]').forEach(function (el) { el.dataset.koPh = el.getAttribute('placeholder') || ''; });
+  $$('[data-i18n-aria]').forEach(function (el) { el.dataset.koAria = el.getAttribute('aria-label') || ''; });
+  $$('[data-i18n-alt]').forEach(function (el) { el.dataset.koAlt = el.getAttribute('alt') || ''; });
 
   function applyLang(next) {
     lang = next === 'en' ? 'en' : 'ko';
@@ -34,7 +36,21 @@
       var key = el.dataset.i18nPh;
       el.setAttribute('placeholder', lang === 'en' && EN[key] ? EN[key] : el.dataset.koPh);
     });
-    $$('.lang-toggle button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var key = el.dataset.i18nAria;
+      el.setAttribute('aria-label', lang === 'en' && EN[key] ? EN[key] : el.dataset.koAria);
+    });
+    $$('[data-i18n-alt]').forEach(function (el) {
+      var key = el.dataset.i18nAlt;
+      el.setAttribute('alt', lang === 'en' && EN[key] ? EN[key] : el.dataset.koAlt);
+    });
+    $$('.lang-toggle button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.lang === lang);
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+    // 이미 떠 있는 양식 안내 문구도 새 언어로 바꿉니다.
+    $$('.form-msg[data-msg-key]').forEach(function (box) { box.textContent = t(box.dataset.msgKey); });
+    applyCfg();
     document.title = lang === 'en' ? 'INTO TOUR | Your Travel Partner' : 'INTO TOUR | 인투여행사';
     storeSet(LANG_KEY, lang);
     renderNews();
@@ -112,14 +128,22 @@
     if (!$('.modal.open')) document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
+  function closeNav() {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
   document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !e.target.closest('#nav')) closeNav();
     var opener = e.target.closest('[data-open]');
     if (opener) { e.preventDefault(); openModal(opener.dataset.open); return; }
     var modal = e.target.closest('.modal');
     if (modal && (e.target === modal || e.target.closest('[data-close]'))) closeModal(modal);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { var m = $('.modal.open'); if (m) closeModal(m); }
+    if (e.key !== 'Escape') return;
+    var m = $('.modal.open');
+    if (m) { closeModal(m); return; }
+    if (nav.classList.contains('open')) { closeNav(); toggle.focus(); }
   });
 
   /* ---------- 공지·소식 (data/notices.json) ---------- */
@@ -198,10 +222,19 @@
     budget: '1인 예산', message: '내용'
   };
 
-  function showMsg(form, type, text) {
+  // key를 저장해 두어 언어를 바꾸면 안내 문구도 함께 바뀝니다.
+  function showMsg(form, type, key) {
     var box = $('.form-msg', form);
     box.className = 'form-msg ' + type;
-    box.textContent = text;
+    box.dataset.msgKey = key;
+    box.textContent = t(key);
+  }
+
+  // 출발 희망일은 오늘 이후만 고를 수 있게 합니다.
+  var dateInput = $('#b-date');
+  if (dateInput) {
+    var now = new Date();
+    dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
   function collect(form) {
@@ -246,13 +279,17 @@
       var missing = $$('[required]', form).filter(function (el) {
         return el.type === 'checkbox' ? false : !el.value.trim();
       });
-      if (missing.length) { showMsg(form, 'err', t('msg.required')); missing[0].focus(); return; }
-      if (!$('[name="agree"]', form).checked) { showMsg(form, 'err', t('msg.agree')); return; }
+      if (missing.length) { showMsg(form, 'err', 'msg.required'); missing[0].focus(); return; }
+      var invalid = $$('input, select, textarea', form).filter(function (el) {
+        return el.type !== 'checkbox' && el.value.trim() && !el.checkValidity();
+      });
+      if (invalid.length) { showMsg(form, 'err', 'msg.invalid'); invalid[0].focus(); return; }
+      if (!$('[name="agree"]', form).checked) { showMsg(form, 'err', 'msg.agree'); return; }
 
       var data = collect(form);
       if (!CFG.formEndpoint) {
         sendMail(kind, data);
-        showMsg(form, 'ok', t('msg.mailto'));
+        showMsg(form, 'ok', 'msg.mailto');
         return;
       }
 
@@ -280,22 +317,27 @@
         .then(function (res) {
           if (res && (res.success === false || res.success === 'false')) throw new Error(res.message || 'not sent');
           form.reset();
-          showMsg(form, 'ok', t('msg.ok'));
+          showMsg(form, 'ok', 'msg.ok');
         })
         .catch(function () {
           // 전송 실패 시 접수가 사라지지 않도록 메일 앱으로 이어서 보냅니다.
           sendMail(kind, data);
-          showMsg(form, 'err', t('msg.failMailto'));
+          showMsg(form, 'err', 'msg.failMailto');
         })
         .then(function () { btn.disabled = false; btn.innerHTML = label; });
     });
   });
 
   /* ---------- 설정값 반영 (사업자 정보 · SNS) ---------- */
-  $$('[data-cfg]').forEach(function (el) {
-    var v = CFG[el.dataset.cfg];
-    if (v) { el.textContent = v; el.hidden = false; }
-  });
+  // 영문 화면에서는 같은 이름에 En이 붙은 값(bizNoEn 등)이 있으면 그것을 씁니다.
+  function applyCfg() {
+    $$('[data-cfg]').forEach(function (el) {
+      var key = el.dataset.cfg;
+      var v = (lang === 'en' && CFG[key + 'En']) || CFG[key];
+      if (v) { el.textContent = v; el.hidden = false; }
+    });
+  }
+  applyCfg();
 
   var SNS = {
     kakao: '카카오톡 채널', instagram: 'Instagram', blog: '네이버 블로그', youtube: 'YouTube', facebook: 'Facebook'
@@ -328,7 +370,7 @@
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- 시작 ---------- */
-  var saved = storeGet(LANG_KEY);
-  var initial = /[?&]lang=en\b/.test(location.search) ? 'en' : saved;
-  if (initial === 'en') applyLang('en');
+  var forced = location.search.match(/[?&]lang=(en|ko)\b/);
+  var initial = forced ? forced[1] : storeGet(LANG_KEY);
+  applyLang(initial === 'en' ? 'en' : 'ko');
 })();
