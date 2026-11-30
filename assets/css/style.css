@@ -142,7 +142,7 @@ section[id]{scroll-margin-top:72px}
 .greeting-badge small{display:block;font-family:var(--font-en);font-size:.7rem;letter-spacing:3px;color:#F7DE8A;font-weight:700}
 .greeting-badge strong{font-size:1.25rem;font-weight:700}
 .greeting-body p{font-size:.97rem;color:var(--dark-gray);line-height:1.95;margin-bottom:18px;word-break:keep-all}
-.greeting-sign{flex-wrap:wrap;row-gap:4px;column-gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:baseline;gap:12px}
+.greeting-sign{flex-wrap:wrap;row-gap:4px;column-gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:baseline}
 .greeting-sign span{font-size:.85rem;color:var(--mid-gray)}
 .greeting-sign strong{font-size:1.3rem;font-weight:700;letter-spacing:2px;color:var(--ink)}
 
@@ -353,6 +353,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
   .contact-grid>.contact-card:last-child{grid-column:auto}
   .modal-box{padding:30px 22px}
   .nav-logo-text small{display:none}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+  .hero-title .nowrap{white-space:normal}
   .greeting-sign strong{letter-spacing:1px}
   .footer{padding-bottom:84px}
 }

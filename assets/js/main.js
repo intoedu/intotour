@@ -294,7 +294,6 @@
       }
 
       var btn = $('button[type="submit"]', form);
-      var label = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = t('msg.sending');
 
@@ -324,7 +323,11 @@
           sendMail(kind, data);
           showMsg(form, 'err', 'msg.failMailto');
         })
-        .then(function () { btn.disabled = false; btn.innerHTML = label; });
+        .then(function () {
+          // 전송 중 언어를 바꿨더라도 현재 언어의 버튼 문구로 되돌립니다.
+          btn.disabled = false;
+          btn.innerHTML = lang === 'en' && EN[btn.dataset.i18n] ? EN[btn.dataset.i18n] : btn.dataset.ko;
+        });
     });
   });
 
